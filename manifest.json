@@ -1,15 +1,15 @@
 {
  "home/gfx-home.dist.js": {
-  "bytes": 145241,
-  "sri": "sha384-QPDEEx7JQtsPw2MM3KG7x3OZ4jiqpzs1YzwN9SdIpYfgWx2vb6Rj9IB5+Lonx0Rf"
+  "bytes": 145374,
+  "sri": "sha384-R0ercXGHu5KHGQH9tb88GT2ljVL2aojcbfY1AsXc3R4wYCzSSSVerbQK+mCMaaz3"
  },
  "core/gfx-core.dist.css": {
   "bytes": 36070,
-  "sri": "sha384-GgOLBH4FAC1qhp612Y6Po0CGXrd3oAZ3QerxtV73c2gWsNjSnClKGNp/PGkdbTY6"
+  "sri": "sha384-rhGAX1QNtWzL7+ucPlMYP2XJxns3emjkBozLF74OgnHlhME7/BKC0tsGxSP8OWN+"
  },
  "home/gfx-home.dist.css": {
   "bytes": 38086,
-  "sri": "sha384-8VbV4ppOveLVInAypBmW9mj5IrFwRP4GNeTSguOk3ONcazj/33QnaX0qEpqGIT4V"
+  "sri": "sha384-q2FuB9++ZCfMR5fHNXGeP0Fwp/q12nkV0gw0qQhKMFP2qmaBeze2+0KQJYZM3cvR"
  },
  "portal/desktop-portal.js": {
   "bytes": 9519,
@@ -20,8 +20,8 @@
   "sri": "sha384-wGOwqAfyGMMFPf9OPRIbu+IPlSRwZP85820QSFNvE1BMLaNpQ73+LHzFUy6gipoV"
  },
  "owners/gfx-owners.dist.js": {
-  "bytes": 126426,
-  "sri": "sha384-eiOMGz2ltJITSQ5Iil0FGDJ+SF0itcz3UiDkbth/AKtilR2l0C4KsQ9HPjpULr5S"
+  "bytes": 126405,
+  "sri": "sha384-jqO51rkW6abkWSi70LMUfapl+yKsnZUU3cVa6KnoIrNRAnOfU7wDWWMPoS6MsA87"
  },
  "owners/gfx-owners.dist.css": {
   "bytes": 50619,
@@ -32,56 +32,56 @@
   "sri": "sha384-9Bkb3x0gmXUxROz8Rz7G2ewiuh69dNFnP5G1mPe6rjcOqDwy10WZUKVyBEjSNQrP"
  },
  "contact/gfx-contact.dist.js": {
-  "bytes": 121923,
-  "sri": "sha384-5uznMSMyMrCRa+HnCWtK5mdJgUJgXi+nTCwHXCj6qdYbxfPqOzTYoGxDrqap0X54"
+  "bytes": 121902,
+  "sri": "sha384-GnimD1azWSQHL2pkYjmFM4SdbTH3e3rkxpzX1jPjnDueZDhbv+2oHhni4xUcFqgG"
  },
  "contact/gfx-contact.dist.css": {
   "bytes": 44067,
   "sri": "sha384-oecpobwncRLrwJyNsapq19dN/XPZUD7B+zl/h3STY807VB1L0JNDxDA6LmmfhXCm"
  },
  "privacy/gfx-privacy.dist.js": {
-  "bytes": 111918,
-  "sri": "sha384-622H950+PiLyj2lHDN2TtLOTN2d2tk748YZaDMqsNWvugKGQODZNGvkaPSwI12M8"
+  "bytes": 111897,
+  "sri": "sha384-ftE7uGJmUf7wAAdg93135pTud7tlHQYtkF5P4s8/U1viKaO/Wx2ywR6+/Vz8sa7r"
  },
  "privacy/gfx-privacy.dist.css": {
   "bytes": 23797,
   "sri": "sha384-m8UApD2S+4DRj+jGNbL/CZ3Q8R3TSJQtj8uOKaIPL5I93pphKTcW+76z4tFdfSiW"
  },
  "team/gfx-team.dist.js": {
-  "bytes": 120449,
-  "sri": "sha384-0dS0RoLcMh8xG8QQ6xx+3YvdXkg1pvBV1RhR4OAhY5Em5ZTBqrTsegLPbCbV2GeA"
+  "bytes": 120428,
+  "sri": "sha384-NG6YEV6XyhXlOkcmp+4Fr2iihe1jtUzqnkqlhNoUeHwew0xiM+mpgllhGMt8K40n"
  },
  "team/gfx-team.dist.css": {
   "bytes": 34977,
   "sri": "sha384-JIKwgMfTZGxQp2n92Vr+Px6L8WA0j89e4dnBzuIgkUsac8FL+jxVFH+DZqByz3ab"
  },
  "insights/gfx-insights.dist.js": {
-  "bytes": 142687,
-  "sri": "sha384-Vr/0IfiTynNyT1XtNbWXneV05uDH+CdK5Z7Bf0maxDNYgMbKbezp7O6dRruzWEs7"
+  "bytes": 142666,
+  "sri": "sha384-74v/S11zh2sXdeLINL+xeEK/Tgf+WNChWhubjDq5JW1ZkLVFEXjL/SPwtG/sp7EN"
  },
  "insights/gfx-insights.dist.css": {
   "bytes": 59465,
   "sri": "sha384-CfKYPTZryWKLm+7bkz4tyMV4NFCS3ivYZm/QWD6WKpSLC6k/ZLBK+WgQ8CqKRXg8"
  },
  "person/gfx-person.dist.js": {
-  "bytes": 105362,
-  "sri": "sha384-V9Qw+gH0K7L9elL4nr7d3n6MxH/rGm9p2a8dqU4Z4zxAiApjoChZ9q2bvUF7/GWv"
+  "bytes": 105341,
+  "sri": "sha384-5nGtwrImQzdJfpNOtTdPtn/88QjWlBGJpaqN0mSa/ElCWr5qePw61J9gTFdjiXIi"
  },
  "person/gfx-person.dist.css": {
   "bytes": 17032,
   "sri": "sha384-dhb/S1yI7H6qcvG8GVO7U5lLiMNLqVwL+4VI0CaST3hfJZhIAGdjB7D7flT2E0W8"
  },
  "investors/gfx-investors.dist.js": {
-  "bytes": 140029,
-  "sri": "sha384-KT/6ICoVUyPCvYkxw/yNA8++xHQGvjPjWxAU/cL0b8tqQXbgwG4xif4UszHADDpM"
+  "bytes": 140008,
+  "sri": "sha384-WYuQ+Ok58vrVNAEX5N9RW/Icf12CrmkkfsE56WaPlYXF9aN1zXrieKK4BD9PSQ7W"
  },
  "investors/gfx-investors.dist.css": {
   "bytes": 62342,
   "sri": "sha384-/U5LgvAw1wJe1uSmgEixNmHTTKPX1Twoayff6ZFAmJpYZWP/s5xpqloAQTl0gevz"
  },
  "_versions": {
-  "core": "1.0.58",
-  "home": "1.2.3",
+  "core": "1.0.59",
+  "home": "1.2.4",
   "owners": "1.3.3",
   "pages": "1.0.5",
   "contact": "1.0.12",

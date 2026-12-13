@@ -1,4 +1,4 @@
-/* Grey Fox · Home v2 (Flow 3) page script: core 1.0.58 + home 1.2.3. Sources: core/gfx-core.js, home/gfx-home.js */
+/* Grey Fox · Home v2 (Flow 3) page script: core 1.0.59 + home 1.2.4. Sources: core/gfx-core.js, home/gfx-home.js */
 /*!
  * Grey Fox · gfx core (Flow 3), the shared layer every Flow 3 page runs on Webflow.
  * core 1.0.2 · 2026-10-20 (1.0.1: the text arrow re-finds its words at every placing and leaves with them under the header zone; 1.0.2: one brand arrow, the link glyph is the fox-ear mark, gfArrow.line for the opening's line) · front-end only (nothing secret).
@@ -68,7 +68,7 @@
 
   /* ========================= 1 · header-safe setup ========================= */
   const H = D.documentElement, G = W.GF_GRAMMAR;
-  const VERSION = '1.0.58';   // 1.0.58 (11/8, site sweep): a first-screen room headline rises at the top of the page (it waited for a scroll); gfx-ready at the opening on every page (the failsafe fired on inner pages); the layout report skips reading columns and Team's designed first room; 1.0.57 (11/3): the client door (Client login) moves from the phone menu's large list into its foot, beside the button (menuFoot); 1.0.56 (11/1, perf II): the rooms are set up after the lift's first paint, one a frame (start); the menu-button rule's html:has() is a class (gfx-has-hero: a :has() on html dirtied the whole tree on every class set); 1.0.52 (10/31): one fluid desktop scale + the film gate (FILM / html.gfx-film, html.gfx-doc) + the document rhythm under 720px tall; 1.0.53 (11/1): the gate's reload is a staged page's (gfx.staged()) and holds for a started form, a fullscreen video and a reload storm; 1.0.54 (11/1): the hero headline rule keys on the document, not on html.gfx-f3 (stylesheet: no size change at first paint); 1.0.55 (11/1, perf): the curtain (the head script hides the page from the first paint; lifted here at the opening, curtainOff)
+  const VERSION = '1.0.59';   // 1.0.59 (12/13): the Home opening is retired (gfx-intro never set) and the Lenis wait is capped at 1.5 s. 1.0.58 (11/8, site sweep): a first-screen room headline rises at the top of the page (it waited for a scroll); gfx-ready at the opening on every page (the failsafe fired on inner pages); the layout report skips reading columns and Team's designed first room; 1.0.57 (11/3): the client door (Client login) moves from the phone menu's large list into its foot, beside the button (menuFoot); 1.0.56 (11/1, perf II): the rooms are set up after the lift's first paint, one a frame (start); the menu-button rule's html:has() is a class (gfx-has-hero: a :has() on html dirtied the whole tree on every class set); 1.0.52 (10/31): one fluid desktop scale + the film gate (FILM / html.gfx-film, html.gfx-doc) + the document rhythm under 720px tall; 1.0.53 (11/1): the gate's reload is a staged page's (gfx.staged()) and holds for a started form, a fullscreen video and a reload storm; 1.0.54 (11/1): the hero headline rule keys on the document, not on html.gfx-f3 (stylesheet: no size change at first paint); 1.0.55 (11/1, perf): the curtain (the head script hides the page from the first paint; lifted here at the opening, curtainOff)
   const DEBUG = /[?&]gfxdebug(&|$)/.test(location.search);
   const log = (where, e) => { if (DEBUG) { try { console.warn('[gfx] ' + where, e); } catch (x) { /* nothing */ } } };
   const safe = (where, fn) => { try { return fn(); } catch (e) { log(where, e); return undefined; } };
@@ -134,9 +134,10 @@
     if (!REDUCE) H.classList.add('gfx-m');
     if (D.querySelector('.gfx-hero-sec')) H.classList.add('gfx-has-hero');   // (1.0.56) for the stylesheet's menu-button rule, which keyed on html:has(.gfx-hero-sec): see the note there
     filmGate(); W.addEventListener('resize', filmGate);
-    // the opening plays once a session (as local: sessionStorage sbx-intro-seen); ?intro forces it, ?intro=0 skips it
-    const qs = location.search;
-    const intro = !REDUCE && !/[?&]intro=0(&|$)/.test(qs) && (/[?&]intro(&|=1|$)/.test(qs) || (!location.hash && !store.get('gfx-intro-seen')));
+    // (1.0.59, 12/13) the opening is retired: it held Home for ~3.3 s. Every visit now gets the hero's own entrance (what a
+    // second visit in a session already had). gfx-intro is never set, so the .preloader stays display:none (core stylesheet)
+    // and Home's introInit returns null. Was: once a session, ?intro forced it, ?intro=0 skipped it.
+    const intro = false;
     if (intro) H.classList.add('gfx-intro');
   });
 
@@ -1638,7 +1639,11 @@
     if (REDUCE || TOUCH || shared) { res(); return; }
     if (RealLenis) { makeShared(); res(); return; }
     if (H.classList.contains('lenis')) { res(); return; }
-    loadScript('https://unpkg.com/lenis@1.1.18/dist/lenis.min.js').then(() => { makeShared(); res(); }, () => res());
+    // (1.0.59, 12/13) capped: a stalled unpkg used to hold the curtain until its 3.5 s safety. Past 1.5 s the page starts
+    // without smooth scroll (the path a failed load and touch screens already take), and a late Lenis is left unused.
+    let late = false;
+    const cap = setTimeout(() => { late = true; res(); }, 1500);
+    loadScript('https://unpkg.com/lenis@1.1.18/dist/lenis.min.js').then(() => { clearTimeout(cap); if (!late) { makeShared(); res(); } }, () => { clearTimeout(cap); res(); });
   });
   const fontsReady = () => {
     let capped = false;
@@ -1783,7 +1788,7 @@
   'use strict';
   var W = window, D = document, gfx = W.gfx;
   if (!gfx || !gfx.page || W.__gfxHome) return;
-  W.__gfxHome = '1.2.3';   // 1.2.3 (11/1, perf II): the rooms as a list, one a frame (core 1.0.56). 1.2.2 (11/1, the performance pass): the climb reads its path length and rail width once per placing, the middle camp by bisection; the intro mark is born in place. 1.2.1 (11/1): tells core the page is staged on the gate (gfx.staged()). 1.2.0 (10/31): the film gate (core FILM, 992x720): the climb pins and the market holds only where the stage fits; under it both are documents (the chapters in turn, the market's still composition); the per-window height bands are gone (stylesheet). 1.1.26 (10/29): the short held screen's chapters arrive once as well
+  W.__gfxHome = '1.2.4';   // 1.2.4 (12/13): the hero's calls to action arrive at heroIn+0.45 s over 0.6 s (the opening is retired in core 1.0.59); the market's odometer reels carry their number for screen readers; the hero's photo may already be on screen when the hero starts (the page's head shows the hero ground, photo and nav from the first paint, the photo held at 1.04), so its scale is taken as it stands and settled from there. 1.2.3 (11/1, perf II): the rooms as a list, one a frame (core 1.0.56). 1.2.2 (11/1, the performance pass): the climb reads its path length and rail width once per placing, the middle camp by bisection; the intro mark is born in place. 1.2.1 (11/1): tells core the page is staged on the gate (gfx.staged()). 1.2.0 (10/31): the film gate (core FILM, 992x720): the climb pins and the market holds only where the stage fits; under it both are documents (the chapters in turn, the market's still composition); the per-window height bands are gone (stylesheet). 1.1.26 (10/29): the short held screen's chapters arrive once as well
   const H = D.documentElement, G = gfx.G, $ = gfx.$, $$ = gfx.$$, safe = gfx.safe, mq = gfx.mq, clamp = gfx.clamp;
   // (1.1.16, launch regression 10/24) the market film's step index between 768 and 991px (tablets, phones held sideways):
   // four equal columns of ~70-90px could not hold "conversation" (109px at 18px) and the word ran past its rule. Each
@@ -1827,7 +1832,8 @@
 
   /* ========================= the market's own drawing (built at DOMContentLoaded) ========================= */
   const MK = {};
-  const reel = n => '<span class="gfx-mk-reels">' + [...n.toLocaleString('en-US')].map(c => c === ',' ? '<span class="gfx-mk-c">,</span>' :
+  // (1.2.4, 12/13) the reels read as their number ("92,631"), not as eleven digits a column, to screen readers
+  const reel = n => '<span class="gfx-mk-reels" role="img" aria-label="' + n.toLocaleString('en-US') + '">' + [...n.toLocaleString('en-US')].map(c => c === ',' ? '<span class="gfx-mk-c">,</span>' :
     '<span class="gfx-mk-d"><span class="gfx-mk-r">' + '0123456789'.split('').map(d => `<i>${d}</i>`).join('') + '<i>0</i></span></span>').join('') + '</span>';
   function marketDom() {
     const sec = $('.gfx-mk'); if (!sec) return;
@@ -1905,8 +1911,11 @@
     if (title) W.SplitText.create(title, { type: 'lines', mask: 'lines', linesClass: 'gfx-line', autoSplit: true, aria: 'none',
       onSplit: self => { lines = self.lines; requestAnimationFrame(() => { D.dispatchEvent(new Event('gfx:resplit')); if (birth) birth.place(); }); if (late) return undefined; tw = rise(); return tw; } });
     if (!late) { if (para) gsap.set(para, { opacity: 0.32 }); if (btns.length) gsap.set(btns, { opacity: 0, y: G.detail.y }); }
-    H.classList.add('gfx-ready');
+    // (1.2.4, 12/13) the photo can be on screen before this runs (the home head's gfx-hero-first holds it at 1.04 until
+    // gfx-ready): its scale is written inline before gfx-ready drops that rule, so no frame shows it at another size
     const still = $('.gfx-hero-still img');
+    if (still) gsap.set(still, { scale: gsap.getProperty(still, 'scaleX') || 1 });
+    H.classList.add('gfx-ready');
     // the line is born once the film's own opening has played (gf-line.js birthPlay: 0.9 s after ready, 2.6 s after an intro)
     const born = () => {
       H.classList.add('gfx-born');
@@ -1918,7 +1927,7 @@
     const outAt = introTl && introTl.labels ? introTl.labels.out : null;
     if (outAt != null) introTl.call(born, null, outAt + G.seam.hairline); else setTimeout(born, introTl ? 2600 : 900);
     if (late) {
-      if (still) gsap.set(still, { scale: 1 });
+      if (still) gsap.to(still, { scale: 1, duration: 1.2, ease: G.SETTLE });
       [para].concat(btns).filter(Boolean).forEach(e => { const o = +getComputedStyle(e).opacity; if (o < 1) gsap.fromTo(e, { opacity: o }, { opacity: 1, duration: 0.6, ease: G.SETTLE, clearProps: 'opacity' }); });
       return;
     }
@@ -1926,8 +1935,10 @@
     if (!introTl) tl.addLabel('heroIn', 0.15);
     tl.add(() => { started = true; if (tw) tw.play(); }, 'heroIn');
     if (para) tl.to(para, { opacity: 1, y: 0, duration: G.body.duration, ease: G.SETTLE, clearProps: 'opacity,transform' }, 'heroIn+=' + G.body.at);
-    if (btns.length) tl.to(btns, { opacity: 1, y: 0, duration: G.detail.duration, stagger: G.detail.stagger, ease: G.SETTLE, clearProps: 'opacity,transform' }, 'heroIn+=' + G.detail.at);
-    if (still && H.classList.contains('gfx-still')) gsap.set(still, { scale: 1 });
+    // (1.2.4, 12/13) the two calls to action arrive with the paragraph, not after it (were heroIn+1.2 s over 0.9 s: the
+    // opening used to cover that wait). Hero only; G.detail stays as it is for the rest of the site.
+    if (btns.length) tl.to(btns, { opacity: 1, y: 0, duration: 0.6, stagger: G.detail.stagger, ease: G.SETTLE, clearProps: 'opacity,transform' }, 'heroIn+=0.45');
+    if (still && H.classList.contains('gfx-still')) gsap.to(still, { scale: 1, duration: 0.6, ease: G.SETTLE });
     else if (still) tl.add(() => {
       const go = () => gsap.fromTo(still, { scale: 1.04 }, { scale: 1, duration: 7, ease: G.SETTLE });
       if (still.complete && still.naturalWidth) go(); else { still.addEventListener('load', go, { once: true }); still.addEventListener('error', () => gsap.set(still, { scale: 1 }), { once: true }); }

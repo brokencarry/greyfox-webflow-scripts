@@ -1,4 +1,4 @@
-/*! Grey Fox · Insights v2 (Flow 3) · core 1.0.58 + pages 1.0.5 + insights 1.3.11 · minified bundle of core/gfx-core.js + pages/gfx-pages.js + insights/gfx-insights.js (read those for the notes) */
+/*! Grey Fox · Insights v2 (Flow 3) · core 1.0.59 + pages 1.0.5 + insights 1.3.11 · minified bundle of core/gfx-core.js + pages/gfx-pages.js + insights/gfx-insights.js (read those for the notes) */
 (function(){
 'use strict';
 var W=window,D=document;
@@ -38,7 +38,7 @@ reduced:()=>w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').match
 };
 })(W);
 const H=D.documentElement,G=W.GF_GRAMMAR;
-const VERSION='1.0.58';
+const VERSION='1.0.59';
 const DEBUG= /[?&]gfxdebug(&|$)/.test(location.search);
 const log=(where,e)=>{if(DEBUG){try{console.warn('[gfx] '+where,e);}catch(x){}}};
 const safe=(where,fn)=>{try{return fn();}catch(e){log(where,e);return undefined;}};
@@ -71,8 +71,7 @@ H.classList.add('gfx-js','gfx-f3');
 if(!REDUCE)H.classList.add('gfx-m');
 if(D.querySelector('.gfx-hero-sec'))H.classList.add('gfx-has-hero');
 filmGate();W.addEventListener('resize',filmGate);
-const qs=location.search;
-const intro=!REDUCE&&!/[?&]intro=0(&|$)/.test(qs)&&(/[?&]intro(&|=1|$)/.test(qs)||(!location.hash&&!store.get('gfx-intro-seen')));
+const intro=false;
 if(intro)H.classList.add('gfx-intro');
 });
 const plainHamburger=()=>safe('hamburger selectors',()=>{
@@ -1266,7 +1265,9 @@ const ensureLenis=()=>new Promise(res=>{
 if(REDUCE||TOUCH||shared){res();return;}
 if(RealLenis){makeShared();res();return;}
 if(H.classList.contains('lenis')){res();return;}
-loadScript('https://unpkg.com/lenis@1.1.18/dist/lenis.min.js').then(()=>{makeShared();res();},()=>res());
+let late=false;
+const cap=setTimeout(()=>{late=true;res();},1500);
+loadScript('https://unpkg.com/lenis@1.1.18/dist/lenis.min.js').then(()=>{clearTimeout(cap);if(!late){makeShared();res();}},()=>{clearTimeout(cap);res();});
 });
 const fontsReady=()=>{
 let capped=false;

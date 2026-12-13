@@ -1,4 +1,4 @@
-/* Grey Fox · Insights v2 (Flow 3) page script: core 1.0.58 + pages 1.0.5 + insights 1.3.11. Sources: core/gfx-core.js, pages/gfx-pages.js, insights/gfx-insights.js */
+/* Grey Fox · Insights v2 (Flow 3) page script: core 1.0.59 + pages 1.0.5 + insights 1.3.11. Sources: core/gfx-core.js, pages/gfx-pages.js, insights/gfx-insights.js */
 /*!
  * Grey Fox · gfx core (Flow 3), the shared layer every Flow 3 page runs on Webflow.
  * core 1.0.2 · 2026-10-20 (1.0.1: the text arrow re-finds its words at every placing and leaves with them under the header zone; 1.0.2: one brand arrow, the link glyph is the fox-ear mark, gfArrow.line for the opening's line) · front-end only (nothing secret).
@@ -68,7 +68,7 @@
 
   /* ========================= 1 · header-safe setup ========================= */
   const H = D.documentElement, G = W.GF_GRAMMAR;
-  const VERSION = '1.0.58';   // 1.0.58 (11/8, site sweep): a first-screen room headline rises at the top of the page (it waited for a scroll); gfx-ready at the opening on every page (the failsafe fired on inner pages); the layout report skips reading columns and Team's designed first room; 1.0.57 (11/3): the client door (Client login) moves from the phone menu's large list into its foot, beside the button (menuFoot); 1.0.56 (11/1, perf II): the rooms are set up after the lift's first paint, one a frame (start); the menu-button rule's html:has() is a class (gfx-has-hero: a :has() on html dirtied the whole tree on every class set); 1.0.52 (10/31): one fluid desktop scale + the film gate (FILM / html.gfx-film, html.gfx-doc) + the document rhythm under 720px tall; 1.0.53 (11/1): the gate's reload is a staged page's (gfx.staged()) and holds for a started form, a fullscreen video and a reload storm; 1.0.54 (11/1): the hero headline rule keys on the document, not on html.gfx-f3 (stylesheet: no size change at first paint); 1.0.55 (11/1, perf): the curtain (the head script hides the page from the first paint; lifted here at the opening, curtainOff)
+  const VERSION = '1.0.59';   // 1.0.59 (12/13): the Home opening is retired (gfx-intro never set) and the Lenis wait is capped at 1.5 s. 1.0.58 (11/8, site sweep): a first-screen room headline rises at the top of the page (it waited for a scroll); gfx-ready at the opening on every page (the failsafe fired on inner pages); the layout report skips reading columns and Team's designed first room; 1.0.57 (11/3): the client door (Client login) moves from the phone menu's large list into its foot, beside the button (menuFoot); 1.0.56 (11/1, perf II): the rooms are set up after the lift's first paint, one a frame (start); the menu-button rule's html:has() is a class (gfx-has-hero: a :has() on html dirtied the whole tree on every class set); 1.0.52 (10/31): one fluid desktop scale + the film gate (FILM / html.gfx-film, html.gfx-doc) + the document rhythm under 720px tall; 1.0.53 (11/1): the gate's reload is a staged page's (gfx.staged()) and holds for a started form, a fullscreen video and a reload storm; 1.0.54 (11/1): the hero headline rule keys on the document, not on html.gfx-f3 (stylesheet: no size change at first paint); 1.0.55 (11/1, perf): the curtain (the head script hides the page from the first paint; lifted here at the opening, curtainOff)
   const DEBUG = /[?&]gfxdebug(&|$)/.test(location.search);
   const log = (where, e) => { if (DEBUG) { try { console.warn('[gfx] ' + where, e); } catch (x) { /* nothing */ } } };
   const safe = (where, fn) => { try { return fn(); } catch (e) { log(where, e); return undefined; } };
@@ -134,9 +134,10 @@
     if (!REDUCE) H.classList.add('gfx-m');
     if (D.querySelector('.gfx-hero-sec')) H.classList.add('gfx-has-hero');   // (1.0.56) for the stylesheet's menu-button rule, which keyed on html:has(.gfx-hero-sec): see the note there
     filmGate(); W.addEventListener('resize', filmGate);
-    // the opening plays once a session (as local: sessionStorage sbx-intro-seen); ?intro forces it, ?intro=0 skips it
-    const qs = location.search;
-    const intro = !REDUCE && !/[?&]intro=0(&|$)/.test(qs) && (/[?&]intro(&|=1|$)/.test(qs) || (!location.hash && !store.get('gfx-intro-seen')));
+    // (1.0.59, 12/13) the opening is retired: it held Home for ~3.3 s. Every visit now gets the hero's own entrance (what a
+    // second visit in a session already had). gfx-intro is never set, so the .preloader stays display:none (core stylesheet)
+    // and Home's introInit returns null. Was: once a session, ?intro forced it, ?intro=0 skipped it.
+    const intro = false;
     if (intro) H.classList.add('gfx-intro');
   });
 
@@ -1638,7 +1639,11 @@
     if (REDUCE || TOUCH || shared) { res(); return; }
     if (RealLenis) { makeShared(); res(); return; }
     if (H.classList.contains('lenis')) { res(); return; }
-    loadScript('https://unpkg.com/lenis@1.1.18/dist/lenis.min.js').then(() => { makeShared(); res(); }, () => res());
+    // (1.0.59, 12/13) capped: a stalled unpkg used to hold the curtain until its 3.5 s safety. Past 1.5 s the page starts
+    // without smooth scroll (the path a failed load and touch screens already take), and a late Lenis is left unused.
+    let late = false;
+    const cap = setTimeout(() => { late = true; res(); }, 1500);
+    loadScript('https://unpkg.com/lenis@1.1.18/dist/lenis.min.js').then(() => { clearTimeout(cap); if (!late) { makeShared(); res(); } }, () => { clearTimeout(cap); res(); });
   });
   const fontsReady = () => {
     let capped = false;

@@ -1,0 +1,7 @@
+<style id="gfx-hero-first">/* (12/13, home 1.2.4) The hero from the first paint: its dark ground, the photo and the fox show at once; the words, the nav's links and its bar wait (the curtain keeps them) for the entrance, as before. The photo is held at the scale the hero's settle starts from (1.04). The fox is shown at its place: Webflow's load state parks the nav 100px up (the core clears that at DOM ready) and hides it until its interactions start (html.w-mod-ix3), so the fox alone is shown until both that and gfx-ready have come; :not(#gfx-x) outranks Webflow's rule. Only the fox, because the bar before the core is the solid paper one. Lives in the Home page's head code. */
+html.gfx-curtain .gfx-hero-sec{visibility:visible!important}
+html.gfx-curtain .gfx-hero-in{visibility:hidden!important}
+html:not(.gfx-ready) .navigation_wrapper:not(#gfx-x){transform:none!important}
+html:not(.gfx-ready) .navigation_wrapper .logo-link:not(#gfx-x),html:not(.w-mod-ix3) .navigation_wrapper .logo-link:not(#gfx-x){visibility:visible!important}
+@media (prefers-reduced-motion:no-preference){html:not(.gfx-ready) .gfx-hero-still img{transform:scale(1.04)}}
+</style>
